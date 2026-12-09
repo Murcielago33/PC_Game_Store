@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../src/includes/auth.php';
 
 $mensagem = '';
 
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mensagem = 'Informe um nome, um e-mail válido e uma senha com pelo menos 8 caracteres.';
         } else {
             try {
-                require_once __DIR__ . '/database/conexao.php';
+                require_once __DIR__ . '/../src/config/conexao.php';
                 $pdo = pcstore_db();
                 $consulta = $pdo->prepare(
                     'INSERT INTO usuarios (nome, email, senha_hash) VALUES (:nome, :email, :senha_hash)'

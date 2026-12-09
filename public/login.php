@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../src/includes/auth.php';
 
 $mensagem = '';
 
@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mensagem = 'Informe um e-mail válido e sua senha.';
         } else {
             try {
-                require_once __DIR__ . '/database/conexao.php';
+                require_once __DIR__ . '/../src/config/conexao.php';
                 $pdo = pcstore_db();
                 $consulta = $pdo->prepare(
                     'SELECT id, nome, senha_hash, tipo FROM usuarios WHERE email = :email LIMIT 1'
