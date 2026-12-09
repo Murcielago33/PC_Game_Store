@@ -67,7 +67,9 @@ PC_Game_Store/
 │   ├── config/
 │   │   └── conexao.php        # Conexão PDO com MySQL
 │   ├── includes/
-│   │   └── auth.php           # Sessão, CSRF e funções de autenticação
+│   │   ├── auth.php           # Sessão, CSRF e funções de autenticação
+│   │   ├── header.php         # Cabeçalho e navegação compartilhados
+│   │   └── footer.php         # Rodapé compartilhado
 │   └── views/
 │       └── dashboard.php      # Tela interna do painel
 ├── database/
