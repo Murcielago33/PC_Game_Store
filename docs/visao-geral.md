@@ -19,16 +19,16 @@ O projeto organiza em um só local produtos destinados a estudantes, profissiona
 
 | Componente | Responsabilidade |
 | --- | --- |
-| `index.php` | Apresentação, carrossel e produtos em destaque. |
-| `produtos.php` | Catálogo, busca e ações para adicionar itens ao carrinho. |
-| `detalhes_produto.php` | Informações detalhadas do produto em destaque. |
-| `dashboard.php` | Acesso ao carrinho e atalhos da conta. |
-| `pagamento.php` | Seleção do método e campos correspondentes. |
-| `cadastro.php` e `login.php` | Criação de conta e autenticação. |
-| `includes/auth.php` | Sessão, proteção CSRF e escape de conteúdo HTML. |
-| `database/conexao.php` | Conexão PDO reutilizável com o MySQL. |
-| `js/site.js` | Tema, carrinho, carrossel, checkout e pesquisa. |
-| `css/styles.css` | Identidade visual, componentes e adaptação a telas menores. |
+| `public/index.php` | Apresentação, carrossel e produtos em destaque. |
+| `public/produtos.php` | Catálogo, busca e ações para adicionar itens ao carrinho. |
+| `public/detalhes_produto.php` | Informações detalhadas do produto em destaque. |
+| `src/views/dashboard.php` | Tela do painel com carrinho e atalhos da conta. |
+| `public/pagamento.php` | Seleção do método e campos correspondentes. |
+| `public/cadastro.php` e `public/login.php` | Criação de conta e autenticação. |
+| `src/includes/auth.php` | Sessão, proteção CSRF e escape de conteúdo HTML. |
+| `src/config/conexao.php` | Conexão PDO reutilizável com o MySQL e credenciais via ambiente. |
+| `public/js/site.js` | Tema, carrinho, carrossel, checkout e pesquisa. |
+| `public/css/styles.css` | Identidade visual, componentes e adaptação a telas menores. |
 
 ## Fluxos principais
 
@@ -52,4 +52,4 @@ O visitante escolhe débito, crédito ou Pix. A interface exibe os campos aplic�
 
 ## Execução local
 
-Consulte [README.md](../README.md) para os requisitos, instalação do banco e inicialização pelo XAMPP.
+Consulte [README.md](../README.md) para os requisitos, configuração do `.env`, instalação do banco e inicialização pelo XAMPP. O `.htaccess` impede acesso HTTP direto a `src/` e `database/`.

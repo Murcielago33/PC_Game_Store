@@ -33,4 +33,4 @@ O cadastro e o login usam a tabela `usuarios`. O carrinho da interface permanece
 
 ## Inicialização
 
-Importe `database/instruction.sql` no MySQL ou pelo phpMyAdmin. Em seguida, confira host, banco e credenciais em [`conexao.php`](../database/conexao.php).
+Importe `database/instruction.sql` no MySQL ou pelo phpMyAdmin. Em seguida, configure host, banco e credenciais no arquivo `.env`, usando `.env.example` como modelo.
