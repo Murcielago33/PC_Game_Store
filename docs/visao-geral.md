@@ -26,6 +26,7 @@ O projeto organiza em um só local produtos destinados a estudantes, profissiona
 | `public/pagamento.php` | Seleção do método e campos correspondentes. |
 | `public/cadastro.php` e `public/login.php` | Criação de conta e autenticação. |
 | `src/includes/auth.php` | Sessão, proteção CSRF e escape de conteúdo HTML. |
+| `src/includes/header.php` e `src/includes/footer.php` | Cabeçalho, navegação e rodapé compartilhados pelas páginas. |
 | `src/config/conexao.php` | Conexão PDO reutilizável com o MySQL e credenciais via ambiente. |
 | `public/js/site.js` | Tema, carrinho, carrossel, checkout e pesquisa. |
 | `public/css/styles.css` | Identidade visual, componentes e adaptação a telas menores. |
