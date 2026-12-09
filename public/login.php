@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../src/includes/auth.php';
 
 $mensagem = '';
 
@@ -7,39 +7,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!pcstore_valid_csrf($_POST['csrf_token'] ?? null)) {
         $mensagem = 'Sua sessão expirou. Atualize a página e tente novamente.';
     } else {
-        $nome = trim((string) ($_POST['nome'] ?? ''));
         $email = strtolower(trim((string) ($_POST['email'] ?? '')));
         $senha = (string) ($_POST['senha'] ?? '');
 
-        if ($nome === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($senha) < 8) {
-            $mensagem = 'Informe um nome, um e-mail válido e uma senha com pelo menos 8 caracteres.';
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $senha === '') {
+            $mensagem = 'Informe um e-mail válido e sua senha.';
         } else {
             try {
-                require_once __DIR__ . '/database/conexao.php';
+                require_once __DIR__ . '/../src/config/conexao.php';
                 $pdo = pcstore_db();
                 $consulta = $pdo->prepare(
-                    'INSERT INTO usuarios (nome, email, senha_hash) VALUES (:nome, :email, :senha_hash)'
+                    'SELECT id, nome, senha_hash, tipo FROM usuarios WHERE email = :email LIMIT 1'
                 );
-                $consulta->execute([
-                    'nome' => $nome,
-                    'email' => $email,
-                    'senha_hash' => password_hash($senha, PASSWORD_DEFAULT),
-                ]);
+                $consulta->execute(['email' => $email]);
+                $usuario = $consulta->fetch();
 
-                session_regenerate_id(true);
-                $_SESSION['usuario_id'] = (int) $pdo->lastInsertId();
-                $_SESSION['usuario_nome'] = $nome;
-                $_SESSION['usuario_tipo'] = 'cliente';
+                if ($usuario && password_verify($senha, $usuario['senha_hash'])) {
+                    session_regenerate_id(true);
+                    $_SESSION['usuario_id'] = (int) $usuario['id'];
+                    $_SESSION['usuario_nome'] = $usuario['nome'];
+                    $_SESSION['usuario_tipo'] = $usuario['tipo'];
 
-                header('Location: dashboard.php');
-                exit;
-            } catch (PDOException $exception) {
-                if ($exception->getCode() === '23000') {
-                    $mensagem = 'Este e-mail já está cadastrado.';
-                } else {
-                    error_log($exception->getMessage());
-                    $mensagem = 'Não foi possível concluir o cadastro. Confira a configuração do banco de dados.';
+                    header('Location: dashboard.php');
+                    exit;
                 }
+
+                $mensagem = 'E-mail ou senha inválidos.';
+            } catch (PDOException $exception) {
+                error_log($exception->getMessage());
+                $mensagem = 'Não foi possível entrar. Confira a configuração do banco de dados.';
             }
         }
     }
@@ -50,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro - PC Store</title>
+    <title>Login - PC Store</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/site.js" defer></script>
 </head>
@@ -84,28 +80,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </header>
 
     <main>
-        <h2>Criar uma conta</h2>
-        <p class="content-lead">Crie sua conta para reunir seus dados de acesso e agilizar sua experiência na PC Store.</p>
+        <h2>Entrar na PC Store</h2>
+        <p class="content-lead">Acesse sua conta para acompanhar seus dados e aproveitar os recursos da PC Store.</p>
 
-        <form action="cadastro.php" method="post">
+        <form action="login.php" method="post">
             <input type="hidden" name="csrf_token" value="<?= pcstore_h(pcstore_csrf_token()) ?>">
-            <p>
-                <label for="nome">Nome completo:</label>
-                <input type="text" id="nome" name="nome" autocomplete="name" required>
-            </p>
             <p>
                 <label for="email">E-mail:</label>
                 <input type="email" id="email" name="email" placeholder="aluno@email.com" autocomplete="email" required>
             </p>
             <p>
                 <label for="senha">Senha:</label>
-                <input type="password" id="senha" name="senha" autocomplete="new-password" minlength="8" required>
+                <input type="password" id="senha" name="senha" autocomplete="current-password" required>
             </p>
-            <button type="submit">Cadastrar</button>
-            <button type="reset">Limpar</button>
+            <button type="submit">Login</button>
             <p class="form-status" role="status" aria-live="polite"><?= pcstore_h($mensagem) ?></p>
         </form>
-        <p class="text-center"><a class="button-link" href="login.php">Já tenho uma conta</a></p>
+        <p class="text-center"><a class="button-link" href="cadastro.php">Criar uma conta</a></p>
     </main>
 
     <footer>

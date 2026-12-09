@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../includes/auth.php';
 $usuarioNome = $_SESSION['usuario_nome'] ?? null;
 ?>
 <!DOCTYPE html>

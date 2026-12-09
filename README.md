@@ -26,7 +26,7 @@ Uma aplicação web de uma loja de informática, desenvolvida com PHP, HTML, CSS
    1. Abra [http://localhost/phpmyadmin](http://localhost/phpmyadmin).
    2. Acesse o phpmyadimin no navegador e clique em **Importar**, escolha o arquivo `database/instruction.sql` dentro da pasta do projeto e clique em Confimar.
    3. Se a importação informar que o banco `db_pcstore` não existe ou não foi selecionado, crie esse banco, selecione-o e repita a importação.
-5. Confira [`database/conexao.php`](./database/conexao.php). A configuração padrão é host `localhost`, banco `db_pcstore`, usuário `root` e senha vazia. Se alterou as credenciais do MySQL, atualize esse arquivo para usar os mesmos valores.
+5. Copie `.env.example` para `.env` e ajuste `DB_HOST`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` conforme as credenciais do MySQL. O arquivo `.env` não deve ser compartilhado.
 6. Acesse o site pelo navegador em [http://localhost/PC_Game_Store/](http://localhost/PC_Game_Store/). Também é possível abrir diretamente [http://localhost/PC_Game_Store/index.php](http://localhost/PC_Game_Store/index.php).
 
 > Não abra `index.php` diretamente pelo Explorador de Arquivos. O Apache precisa estar ativo para executar o PHP.
@@ -35,7 +35,7 @@ Uma aplicação web de uma loja de informática, desenvolvida com PHP, HTML, CSS
 
 - **`ERR_CONNECTION_REFUSED`:** confirme que o Apache está ativo no XAMPP e tente novamente.
 - **Página não encontrada:** confira se a pasta do projeto está diretamente em `C:\xampp\htdocs\PC_Game_Store`.
-- **Erro de conexão com o banco:** confirme que o MySQL está ativo, que o banco `db_pcstore` foi importado e que as credenciais em `database/conexao.php` estão corretas.
+- **Erro de conexão com o banco:** confirme que o MySQL está ativo, que o banco `db_pcstore` foi importado e que as variáveis de banco em `.env` estão corretas.
 - **Apache usa outra porta:** se estiver configurado, por exemplo, na porta `8080`, acesse `http://localhost:8080/PC_Game_Store/`.
 
 ## Funcionalidades
@@ -50,27 +50,31 @@ Uma aplicação web de uma loja de informática, desenvolvida com PHP, HTML, CSS
 
 ```text
 PC_Game_Store/
-├── index.php                 # Página inicial
-├── produtos.php              # Catálogo e busca
-├── detalhes_produto.php      # Detalhes do produto
-├── sobre.php                 # Informações da loja
-├── contatos.php              # Canais de contato
-├── cadastro.php              # Cadastro de cliente
-├── login.php                 # Autenticação
-├── dashboard.php             # Painel e carrinho
-├── pagamento.php             # Revisão dos dados de pagamento
-├── css/
-│   └── styles.css             # Estilos da interface
-├── js/
-│   └── site.js                # Interações do site
+├── public/                    # Páginas e recursos acessíveis pelo navegador
+│   ├── index.php
+│   ├── produtos.php
+│   ├── detalhes_produto.php
+│   ├── sobre.php
+│   ├── contatos.php
+│   ├── cadastro.php
+│   ├── login.php
+│   ├── dashboard.php          # Entrada pública do painel
+│   ├── pagamento.php
+│   ├── css/styles.css          # Estilos da interface
+│   ├── js/site.js              # Interações do site
+│   └── img/                    # Imagens da loja e dos produtos
+├── src/
+│   ├── config/
+│   │   └── conexao.php        # Conexão PDO com MySQL
+│   ├── includes/
+│   │   └── auth.php           # Sessão, CSRF e funções de autenticação
+│   └── views/
+│       └── dashboard.php      # Tela interna do painel
 ├── database/
-│   ├── conexao.php            # Conexão com MySQL
 │   └── instruction.sql        # Estrutura do banco de dados
-├── includes/
-│   └── auth.php               # Sessão, CSRF e funções de autenticação
-├── docs/                      # Documentação complementar
-├── img/                       # Imagens da loja e dos produtos
-└── font/                      # Arquivos de fontes
+├── .env.example               # Modelo de configuração local
+├── .htaccess                  # Bloqueio de src/ e database/ e roteamento
+└── docs/                      # Documentação complementar
 ```
 
 ## Documentação
